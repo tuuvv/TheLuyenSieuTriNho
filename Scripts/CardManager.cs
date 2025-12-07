@@ -21,8 +21,10 @@ public class CardManager : MonoBehaviour
     public GameObject endGamePanel;
     public Button btnNext1;
     public Button btnNext2;
-
     public Text txtP1Name, txtP2Name, txtP1Score, txtP2Score;
+    public AudioSource AudioSource;
+    public AudioClip flip, player1, player2;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -120,7 +122,7 @@ public class CardManager : MonoBehaviour
     // Player 1 (consume + add score)
     public void NextLoad()
     {
-        // if (AudioSource != null) AudioSource.PlayOneShot(player1);
+        if (AudioSource != null) AudioSource.PlayOneShot(player1);
 
         ResetToFront();
         LoadRandomSpriteAndConsume();
@@ -131,7 +133,7 @@ public class CardManager : MonoBehaviour
     // Player 2 (consume + add score)
     public void NextLoad2()
     {
-        // if (AudioSource != null) AudioSource.PlayOneShot(player2);
+        if (AudioSource != null) AudioSource.PlayOneShot(player2);
 
         ResetToFront();
         LoadRandomSpriteAndConsume();
@@ -191,7 +193,7 @@ public class CardManager : MonoBehaviour
 
     IEnumerator Flip(){
         isFlipping = true;
-        
+        if (AudioSource != null) AudioSource.PlayOneShot(flip);
         while (transform.rotation.eulerAngles.y < 90f ||
                transform.rotation.eulerAngles.y > 270f)
         {
